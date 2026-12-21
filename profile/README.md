@@ -4,13 +4,18 @@
 
 <h1 align="center">Kindtix</h1>
 
-<p align="center"><strong>Helping robots learn reliably, starting with their data.</strong></p>
+<p align="center"><strong>Helping robots learn reliably, from clean data to real hardware.</strong></p>
 
-Kindtix is an early-stage robotics company. We want to make it easier to get robots working in the real world, and we're starting with the data they learn from.
+Kindtix is an early-stage robotics company. Our plan is two separate pieces of software that work together. The first one works today:
 
-Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm sits idle for half the episode. Our first product finds those episodes before they reach training.
+| | What it does | Status |
+|---|---|---|
+| **Kindtix Studio** | Finds and fixes bad recordings in robot training data | Working, in testing |
+| **Simulation software** | Lets robots practise in a virtual world before they run on real hardware | Planned, not built yet |
 
-## Our first product: Kindtix Studio
+## Kindtix Studio: clean the data
+
+Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm sits idle for half the episode. Studio finds those episodes before they reach training.
 
 Kindtix Studio is an app for checking and cleaning robot demonstration datasets in the [LeRobot](https://github.com/huggingface/lerobot) format.
 
@@ -36,20 +41,34 @@ Kindtix Studio is an app for checking and cleaning robot demonstration datasets 
 
 The checks are plain, readable rules, so you can see why an episode was flagged. A person makes the final call.
 
+## Next: train robots in simulation
+
+Our second product will be its own software, linked to Studio. This is how we plan for it to work:
+
+1. **Build the virtual world.** Load a digital model of the robot, with its joints, motors, weight and sensors, into a physics simulator such as MuJoCo or NVIDIA Isaac Sim. Then add floors, objects and lighting.
+2. **Let the robot practise.** In imitation learning, it copies demonstrations recorded by a person. In reinforcement learning, it tries things, gets a score and improves.
+3. **Run many copies at once.** Simulations run in parallel and can go faster than real time, and a crash costs nothing.
+4. **Randomise everything.** Friction, weight, lighting, object positions and sensor noise keep changing, so the robot doesn't memorise one perfect world.
+5. **Move it to the real robot.** Load the trained "brain", called a policy, onto the hardware, then test it and fine-tune it with real data.
+
+We'll build on existing physics simulators and start small, with one robot arm and one pick-and-place task.
+
+## How they link
+
+```mermaid
+flowchart LR
+    A[Real recordings] --> B[Studio<br/>cleans the data]
+    B --> C[Simulation<br/>trains and tests the policy]
+    C --> D[Real robot]
+    D -->|new recordings| A
+    C -->|where it fails| B
+```
+
+Studio gives the simulation clean demonstrations to learn from. The simulation shows where the robot still fails, which tells you what to record next. New recordings from the real robot go back into Studio.
+
 ## Where we are
 
-We're a small, early-stage team. Studio works today and we're testing it on public LeRobot datasets. The code is private for now.
-
-## Where we're going
-
-Cleaning data is the first step. This is the order we plan to work in, and only the first step exists today:
-
-1. **Clean data (now):** find and fix bad recordings.
-2. **Collect data (next):** help teams record good demonstrations from the start.
-3. **Train and test:** turn clean data into robot skills and measure how well they work.
-4. **Support robots in the real world:** monitor deployed robots and feed their failures back into training.
-
-We're talking to people in the field as we go, so the plan may change.
+We're a small team. Studio works today and we're testing it on public LeRobot datasets. The simulation software is still a plan, and it may change as we learn. Our code is private for now.
 
 ## Talk to us
 
