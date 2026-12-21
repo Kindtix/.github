@@ -19,6 +19,12 @@ Kindtix Studio is an app for checking and cleaning robot demonstration datasets 
 3. **Review** the video next to the joint plot, with problems marked on the timeline. You decide what to keep, remove or fix.
 4. **Export** a new LeRobot dataset with your labels and a report of every problem found. The original is never changed.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="Kindtix Studio showing an episode list, two camera views, a joint position plot with a flagged section, and Keep, Remove and Needs fix buttons">
+</p>
+
+<p align="center"><sub>Studio reviewing the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. It flagged 5 of 50 episodes. In this one, the joint readings freeze for about 2 seconds while the robot is being told to move.</sub></p>
+
 ### What it checks for
 
 - Frozen or dropped video frames
