@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Helping robots learn reliably, from clean data to real hardware.</strong></p>
 
+<p align="center"><a href="https://kindtix.github.io/kindtix-explainer/"><strong>▶ See how Kindtix works</strong></a> (interactive page)</p>
+
 Kindtix is an early-stage robotics company. Our plan is two separate pieces of software that work together. The first one works today:
 
 | | What it does | Status |
