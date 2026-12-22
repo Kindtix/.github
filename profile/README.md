@@ -10,14 +10,16 @@ Kindtix is an early-stage robotics company. Our plan is two separate pieces of s
 
 | | What it does | Status |
 |---|---|---|
-| **Kindtix Studio** | Finds and fixes bad recordings in robot training data | Working, in testing |
+| **Kindtix Studio** | Cleans robot training data and coaches you on what to record next | Working, in testing |
 | **Simulation software** | Lets robots practise in a virtual world before they run on real hardware | Planned, not built yet |
 
-## Kindtix Studio: clean the data
+## Kindtix Studio
 
-Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm sits idle for half the episode. Studio finds those episodes before they reach training.
+Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm sits idle for half the episode. Even a clean dataset can have gaps, such as parts of the table where nobody ever recorded a pick-up.
 
-Kindtix Studio is an app for checking and cleaning robot demonstration datasets in the [LeRobot](https://github.com/huggingface/lerobot) format.
+Kindtix Studio is an app that finds both problems in datasets in the [LeRobot](https://github.com/huggingface/lerobot) format. It cleans what you have, then its data coach shows you what to record next.
+
+### Clean the data
 
 1. **Load** a dataset from the Hugging Face Hub or a local folder.
 2. **Check** every episode automatically.
@@ -30,7 +32,7 @@ Kindtix Studio is an app for checking and cleaning robot demonstration datasets 
 
 <p align="center"><sub>Studio reviewing the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. It flagged 5 of 50 episodes. In this one, the joint readings freeze for about 2 seconds while the robot is being told to move.</sub></p>
 
-### What it checks for
+Studio checks for:
 
 - Frozen or dropped video frames
 - Video and robot data out of sync
@@ -40,6 +42,27 @@ Kindtix Studio is an app for checking and cleaning robot demonstration datasets 
 - Duplicate episodes
 
 The checks are plain, readable rules, so you can see why an episode was flagged. A person makes the final call.
+
+### Data coach: know what to record next
+
+The coach maps every place the robot picked something up, shades the areas with too few recordings, and gives you a numbered list of where to put the object next.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a map of pick-up spots with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
+</p>
+
+<p align="center"><sub>The coach on the same dataset. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
+
+- **Camera pictures** show two existing episodes to place the object between, so you know where to put the object.
+- **Tips** point out what never changes, such as always grabbing at the same angle.
+- **Two-armed robots** get a map and a list for each arm.
+- **Videos of human hands** work too, as a first version. Film yourself picking something up, and the coach shows which parts of the table you haven't covered.
+
+The coach shows where recordings are missing. We still have to test how much filling those gaps improves a trained robot.
+
+### Share the results
+
+Studio can turn a dataset into a one-page report with the bad recordings, the gaps and what to record next. It opens in any browser, so the person reading it doesn't need Kindtix.
 
 ## Next: train robots in simulation
 
@@ -57,14 +80,14 @@ We'll build on existing physics simulators and start small, with one robot arm a
 
 ```mermaid
 flowchart LR
-    A[Real recordings] --> B[Studio<br/>cleans the data]
+    A[Real recordings] --> B[Studio<br/>cleans and coaches]
     B --> C[Simulation<br/>trains and tests the policy]
     C --> D[Real robot]
     D -->|new recordings| A
     C -->|where it fails| B
 ```
 
-Studio gives the simulation clean demonstrations to learn from. The simulation shows where the robot still fails, which tells you what to record next. New recordings from the real robot go back into Studio.
+Studio gives the simulation clean demonstrations to learn from. The simulation shows where the robot still fails, which will help the coach decide what to record next. New recordings from the real robot go back into Studio.
 
 ## Where we are
 
