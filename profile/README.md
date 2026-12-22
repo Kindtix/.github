@@ -29,16 +29,18 @@ Kindtix Studio is an app that finds both problems in datasets in the [LeRobot](h
 4. **Export** a new LeRobot dataset with your labels and a report of every problem found. The original is never changed.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="Kindtix Studio showing an episode list, two camera views, a joint position plot with a flagged section, and Keep, Remove and Needs fix buttons">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="Kindtix Studio showing an episode list, two camera views with the second one flagged as blurred, a joint position plot, and Keep, Remove and Needs fix buttons">
 </p>
 
-<p align="center"><sub>Studio reviewing the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. It flagged 5 of 50 episodes. In this one, the joint readings freeze for about 2 seconds while the robot is being told to move.</sub></p>
+<p align="center"><sub>Studio reviewing a test copy of the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. We put one defect in each of 10 episodes. Studio flags those 10 and passes the other 40. In this one, we blurred the side camera.</sub></p>
 
 Studio checks for:
 
 - Frozen or dropped video frames
+- Black or blurred cameras
 - Video and robot data out of sync
 - Sudden joint jumps
+- Commands shifted from the robot's real position
 - Missing values
 - Idle or very short episodes
 - Duplicate episodes
@@ -53,7 +55,7 @@ The coach maps every place the robot picked something up, shades the areas with 
   <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a map of pick-up spots with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
 </p>
 
-<p align="center"><sub>The coach on the same dataset. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
+<p align="center"><sub>The coach on the original dataset. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
 
 - **Camera pictures** show two existing episodes to place the object between, so you know where to put the object.
 - **Tips** point out what never changes, such as always grabbing at the same angle.
