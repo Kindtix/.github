@@ -37,10 +37,10 @@ You can move, float or resize every panel, or open it in its own window on a sec
 4. **Export** a new LeRobot dataset with your labels and a report of every problem found. The original is never changed.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="The Review workspace: an episode list, two camera views with the second one flagged as blurred, a 3D arm, a joint position plot, and Keep, Remove and Needs fix buttons">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="The Review workspace: an episode list, two camera views, a 3D arm, a joint position plot with flat lines marked as idle time, and Keep, Remove and Needs fix buttons">
 </p>
 
-<p align="center"><sub>Studio reviewing a test copy of the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. We put one defect in each of 10 episodes. Studio flags those 10 and passes the other 40. In this one, we blurred the side camera.</sub></p>
+<p align="center"><sub>Studio reviewing the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so100_sorting">lerobot/svla_so100_sorting</a>, unmodified. It passes 34 of the 52 episodes and asks a person to look at 18. In this one, the arm never moves for the whole 11 seconds.</sub></p>
 
 Studio checks for:
 
@@ -64,7 +64,7 @@ Every dot is one recording, and recordings that move alike sit close together. U
   <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-curate.png" alt="The Curate workspace: filters, a map with one dot per recording coloured by check result, and a table of episodes">
 </p>
 
-<p align="center"><sub>The same test copy in Curate. Green passed, amber needs a look and red failed.</sub></p>
+<p align="center"><sub>The same dataset in Curate. Green passed and amber needs a look. Diamonds are recordings that move unlike the rest.</sub></p>
 
 ### Coach: know what to record next
 
@@ -74,7 +74,7 @@ The coach draws a map around the robot of every place it picked something up, sh
   <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a fan-shaped map around the robot with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
 </p>
 
-<p align="center"><sub>The coach on the original dataset. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
+<p align="center"><sub>The coach on another public dataset, <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>, also unmodified. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
 
 - **Camera pictures** show two existing episodes to place the object between, so you know where to put the object.
 - **Tips** point out what never changes, such as always grabbing at the same angle.
