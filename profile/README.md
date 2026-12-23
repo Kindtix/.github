@@ -101,14 +101,12 @@ We'll build on existing physics simulators and start small, with one robot arm a
 
 ## How they link
 
-```mermaid
-flowchart LR
-    A[Real recordings] --> B[Studio<br/>cleans and coaches]
-    B --> C[Simulation<br/>trains and tests the policy]
-    C --> D[Real robot]
-    D -->|new recordings| A
-    C -->|where it fails| B
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-loop-dark.png">
+    <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-loop-light.png" alt="A loop of four steps. Recordings, where a person shows the robot what to do, go to Kindtix Studio, which removes bad recordings and finds the gaps. Studio feeds the simulation, where the robot practises in a virtual world, and the simulation feeds the real robot. The simulation tells Studio what the robot still gets wrong, and the real robot gives new recordings. The simulation and its links are planned; the rest works today.">
+  </picture>
+</p>
 
 Studio gives the simulation clean demonstrations to learn from. The simulation shows where the robot still fails, which will help the coach decide what to record next. New recordings from the real robot go back into Studio.
 
