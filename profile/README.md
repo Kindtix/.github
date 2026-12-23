@@ -61,17 +61,17 @@ The checks are plain, readable rules, so you can see why an episode was flagged.
 Every dot is one recording, and recordings that move alike sit close together. Unusual recordings and near-copies stand out, and you can filter the list and mark every match in one go, with undo.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-curate.png" alt="The Curate workspace: filters, a map with one dot per recording coloured by check result, and a table of episodes">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-curate.png" alt="The Curate workspace: filters, a map with one mark per recording, coloured by check result, and a table of episodes">
 </p>
 
-<p align="center"><sub>The same dataset in Curate. Green passed and amber needs a look. Diamonds are recordings that move unlike the rest.</sub></p>
+<p align="center"><sub>The same dataset in Curate. Blue dots passed and yellow squares need a look. Diamonds are recordings that move unlike the rest.</sub></p>
 
 ### Coach: know what to record next
 
 The coach draws a map around the robot of every place it picked something up, shades the areas with too few recordings, and gives you a numbered list of where to put the object next.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a fan-shaped map around the robot with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a fan-shaped map around the robot, blue where there are enough recordings and brown where there are too few, with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
 </p>
 
 <p align="center"><sub>The coach on another public dataset, <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>, also unmodified. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
@@ -118,7 +118,6 @@ We're a small team. Studio works today and we're testing it on public LeRobot da
 
 Next for Studio:
 
-- Make it faster on large datasets
 - Publish a before and after: public datasets we cleaned, with every problem we found
 - Compare our checks with a person's review
 - Test on a real arm whether the coach's suggestions train a better robot
