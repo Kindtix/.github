@@ -71,7 +71,7 @@ Every dot is one recording, and recordings that move alike sit close together. U
 The coach draws a map around the robot of every place it picked something up, shades the areas with too few recordings, and gives you a numbered list of where to put the object next.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a fan-shaped map around the robot, blue where there are enough recordings and brown where there are too few, with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach workspace: in the middle, a fan-shaped map around the robot, blue where there are enough recordings and brown where there are too few, with four numbered gaps, and a list saying where to put the object for the next recordings; the Curate map on the left and the camera views on the right">
 </p>
 
 <p align="center"><sub>The coach on another public dataset, <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>, also unmodified. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
