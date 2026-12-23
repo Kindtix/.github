@@ -19,17 +19,25 @@ Kindtix is an early-stage robotics company. Our plan is two separate pieces of s
 
 Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm sits idle for half the episode. Even a clean dataset can have gaps, such as parts of the table where nobody ever recorded a pick-up.
 
-Kindtix Studio is an app that finds both problems in datasets in the [LeRobot](https://github.com/huggingface/lerobot) format. It cleans what you have, then its data coach shows you what to record next.
+Kindtix Studio is an app that finds both problems in datasets in the [LeRobot](https://github.com/huggingface/lerobot) format. It has three workspaces:
 
-### Clean the data
+| Workspace | What you do there |
+|---|---|
+| **Review** | Watch one recording at a time and decide whether to keep it |
+| **Curate** | See the whole dataset on one map and sort it in bulk |
+| **Coach** | Find out what to record next |
 
-1. **Load** a dataset from the Hugging Face Hub or a local folder.
+You can move, float or resize every panel, or open it in its own window on a second screen, then save the layout you like.
+
+### Review: clean the data
+
+1. **Load** a dataset from the Hugging Face Hub or a local folder. Raw robot recordings, as camera videos or HDF5 files, can be imported too (first version).
 2. **Check** every episode automatically.
-3. **Review** the video next to the joint plot, with problems marked on the timeline. You decide what to keep, remove or fix.
+3. **Review** the video next to the joint plot and a 3D view of the arm, with problems marked on the timeline. You decide what to keep, remove or fix.
 4. **Export** a new LeRobot dataset with your labels and a report of every problem found. The original is never changed.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="Kindtix Studio showing an episode list, two camera views with the second one flagged as blurred, a joint position plot, and Keep, Remove and Needs fix buttons">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-studio.png" alt="The Review workspace: an episode list, two camera views with the second one flagged as blurred, a 3D arm, a joint position plot, and Keep, Remove and Needs fix buttons">
 </p>
 
 <p align="center"><sub>Studio reviewing a test copy of the public dataset <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a>. We put one defect in each of 10 episodes. Studio flags those 10 and passes the other 40. In this one, we blurred the side camera.</sub></p>
@@ -41,18 +49,29 @@ Studio checks for:
 - Video and robot data out of sync
 - Sudden joint jumps
 - Commands shifted from the robot's real position
+- Grippers that are stuck or flicker
 - Missing values
 - Idle or very short episodes
 - Duplicate episodes
 
-The checks are plain, readable rules, so you can see why an episode was flagged. A person makes the final call.
+The checks are plain, readable rules, so you can see why an episode was flagged. A person makes the final call. You can also connect an AI assistant, such as Claude, Gemini, OpenAI or a model on your own computer, to ask questions about a dataset or get a second opinion on an episode.
 
-### Data coach: know what to record next
+### Curate: see the whole dataset at once
 
-The coach maps every place the robot picked something up, shades the areas with too few recordings, and gives you a numbered list of where to put the object next.
+Every dot is one recording, and recordings that move alike sit close together. Unusual recordings and near-copies stand out, and you can filter the list and mark every match in one go, with undo.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a map of pick-up spots with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-curate.png" alt="The Curate workspace: filters, a map with one dot per recording coloured by check result, and a table of episodes">
+</p>
+
+<p align="center"><sub>The same test copy in Curate. Green passed, amber needs a look and red failed.</sub></p>
+
+### Coach: know what to record next
+
+The coach draws a map around the robot of every place it picked something up, shades the areas with too few recordings, and gives you a numbered list of where to put the object next.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-coach.png" alt="The Coach panel: a fan-shaped map around the robot with four numbered gaps, and a list saying where to put the object for the next recordings" width="850">
 </p>
 
 <p align="center"><sub>The coach on the original dataset. 58% of the pick-up area has enough recordings, and it suggests 40 more across four spots.</sub></p>
@@ -96,6 +115,13 @@ Studio gives the simulation clean demonstrations to learn from. The simulation s
 ## Where we are
 
 We're a small team. Studio works today and we're testing it on public LeRobot datasets. The simulation software is still a plan, and it may change as we learn. Our code is private for now.
+
+Next for Studio:
+
+- Make it faster on large datasets
+- Publish a before and after: public datasets we cleaned, with every problem we found
+- Compare our checks with a person's review
+- Test on a real arm whether the coach's suggestions train a better robot
 
 ## Talk to us
 
