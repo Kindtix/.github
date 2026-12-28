@@ -8,12 +8,7 @@
 
 <p align="center"><a href="https://kindtix.github.io/kindtix-explainer/"><strong>▶ See how Kindtix works</strong></a> (interactive page)</p>
 
-Kindtix is an early-stage robotics company. Our plan is two separate pieces of software that work together. The first one works today:
-
-| | What it does | Status |
-|---|---|---|
-| **Kindtix Studio** | Cleans robot training data and coaches you on what to record next | Working, in testing |
-| **Simulation software** | Lets robots practise in a virtual world before they run on real hardware | Planned, not built yet |
+Kindtix is an early-stage robotics company. Our product, Kindtix Studio, cleans robot training data and coaches you on what to record next. It works today and is in testing.
 
 ## Kindtix Studio
 
@@ -87,32 +82,9 @@ The coach shows where recordings are missing. We still have to test how much fil
 
 Studio can turn a dataset into a one-page report with the bad recordings, the gaps and what to record next. It opens in any browser, so the person reading it doesn't need Kindtix.
 
-## Next: train robots in simulation
-
-Our second product will be its own software, linked to Studio. This is how we plan for it to work:
-
-1. **Build the virtual world.** Load a digital model of the robot, with its joints, motors, weight and sensors, into a physics simulator such as MuJoCo or NVIDIA Isaac Sim. Then add floors, objects and lighting.
-2. **Let the robot practise.** In imitation learning, it copies demonstrations recorded by a person. In reinforcement learning, it tries things, gets a score and improves.
-3. **Run many copies at once.** Simulations run in parallel and can go faster than real time, and a crash costs nothing.
-4. **Randomise everything.** Friction, weight, lighting, object positions and sensor noise keep changing, so the robot doesn't memorise one perfect world.
-5. **Move it to the real robot.** Load the trained "brain", called a policy, onto the hardware, then test it and fine-tune it with real data.
-
-We'll build on existing physics simulators and start small, with one robot arm and one pick-and-place task.
-
-## How they link
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-loop-dark.png">
-    <img src="https://raw.githubusercontent.com/Kindtix/.github/main/profile/kindtix-loop-light.png" alt="A loop of four steps. Recordings, where a person shows the robot what to do, go to Kindtix Studio, which removes bad recordings and finds the gaps. Studio feeds the simulation, where the robot practises in a virtual world, and the simulation feeds the real robot. The simulation tells Studio what the robot still gets wrong, and the real robot gives new recordings. The simulation and its links are planned; the rest works today.">
-  </picture>
-</p>
-
-Studio gives the simulation clean demonstrations to learn from. The simulation shows where the robot still fails, which will help the coach decide what to record next. New recordings from the real robot go back into Studio.
-
 ## Where we are
 
-We're a small team. Studio works today and we're testing it on public LeRobot datasets. The simulation software is still a plan, and it may change as we learn. Our code is private for now.
+We're a small team. Studio works today and we're testing it on public LeRobot datasets. Our code is private for now.
 
 Next for Studio:
 
