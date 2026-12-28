@@ -108,9 +108,19 @@ Studio can turn a dataset into a one-page report with the bad recordings, the ga
 
 You can connect Claude, Gemini, OpenAI or a model on your own computer, to ask questions about a dataset or get a second opinion on an episode. Everything else works without it.
 
+## Download for Windows (test version)
+
+[**Download Kindtix Studio 0.1.4**](https://github.com/Kindtix/.github/releases/download/v0.1.4/Kindtix.Studio-win-Setup.exe) (about 370 MB, Windows 10 or 11, 64-bit)
+
+1. Run the downloaded file. It installs Studio for your account and puts a shortcut on your desktop. Windows may warn about an unknown publisher, because the installer isn't signed yet.
+2. When the sign-in screen opens, choose **Continue without an account**.
+3. Paste the name of a LeRobot dataset, for example `lerobot/svla_so101_pickplace`, or try the sample on the start screen.
+
+This version is for testing only. Please email us before using it for anything else; the addresses are at the bottom of the app's window. The [release page](https://github.com/Kindtix/.github/releases/tag/v0.1.4) has the checksum and the licences of the parts inside.
+
 ## Where we are
 
-We're a small team. Studio works today and we're testing it on public LeRobot datasets. Our code is private for now, and there is no download yet.
+We're a small team. Studio works today and we're testing it on public LeRobot datasets. Our code is private for now. You can [download a test version for Windows](#download-for-windows-test-version).
 
 Next for Studio:
 
