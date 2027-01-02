@@ -6,7 +6,6 @@
 
 <p align="center"><strong>Kindtix helps you find and fix bad robot recordings on your own computer, with no command line.</strong></p>
 
-<p align="center"><a href="https://kindtix.github.io/kindtix-explainer/"><strong>▶ See how Kindtix works</strong></a> (interactive page)</p>
 
 Robots learn by copying recorded demonstrations, and many of those recordings are broken. The video freezes, the cameras drift out of sync with the joints, or the arm never moves.
 
